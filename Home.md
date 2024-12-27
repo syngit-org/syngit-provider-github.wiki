@@ -47,9 +47,9 @@ spec:
   ...
 status:
   conditions:
-    - Last Transition Time:  2024-12-24T12:49:08Z
-      Message:               Authentication was successful with the user damsien
-      Reason:                AuthenticationSucceded
-      Status:                True
-      Type:                  Authenticated
+    - type: Authenticated
+      status: True
+      reason: AuthenticationSucceded
+      message: Authentication was successful with the user damsien
+      lastTransitionTime: 2024-12-24T12:49:08Z
 ```
