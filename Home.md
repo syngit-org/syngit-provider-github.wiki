@@ -1,12 +1,12 @@
 Welcome to the syngit-provider-github wiki!
 
-## Installation
+## Installation 💾
 
 When using helm, the `providers.github.enabled="true"` option must be specified.
 
 For more fine-grained configuration, please follow the [Syngit installation guide - providers section](https://github.com/syngit-org/syngit/wiki/%F0%9F%92%BD-Installation#git-providers).
 
-## Usage details
+## Usage details 📖
 
 Features list:
 - [Check the user authentication](#Check-the-user-authentication)
@@ -53,3 +53,10 @@ status:
       message: Authentication was successful with the user damsien
       lastTransitionTime: 2024-12-24T12:49:08Z
 ```
+
+## Roadmap 📜
+
+- Option to skip insecure tls using `github.syngit.io/auth.test`
+- Option to specify a CA bundle using `github.syngit.io/auth.test`
+- Auto-create PR when a user push on a fork
+- Auto-create fork if an user does not already have one
