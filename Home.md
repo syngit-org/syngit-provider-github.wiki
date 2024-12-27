@@ -1,0 +1,55 @@
+Welcome to the syngit-provider-github wiki!
+
+## Installation
+
+When using helm, the `providers.github.enabled="true"` option must be specified.
+
+For more fine-grained configuration, please follow the [Syngit installation guide - providers section](https://github.com/syngit-org/syngit/wiki/%F0%9F%92%BD-Installation#git-providers).
+
+## Usage details
+
+Features list:
+- [Check the user authentication](#Check-the-user-authentication)
+
+---
+
+### Check the user authentication
+
+This feature allows you to check if the `RemoteUser` object has been correctly configured. It can also be used to check if the network flows have been opened in the early stage (before creating a `RemoteSyncer` and trying to push some resources).
+
+- **Usage**
+
+Add the `github.syngit.io/auth.test: "true"` annotation to the `RemoteUser` object.
+
+```yaml
+apiVersion: syngit.io/v1beta2
+kind: RemoteUser
+metadata:
+  annotations:
+    github.syngit.io/auth.test: "true"
+  ...
+spec:
+  ...
+```
+
+- **Result**
+
+It will add information in the `status` of the `RemoteUser`. In the `status.conditions` list, a specific condition will be set describing the state of the authentication test and a detail message (can be useful in case of connection error).
+
+```yaml
+apiVersion: syngit.io/v1beta2
+kind: RemoteUser
+metadata:
+  annotations:
+    github.syngit.io/auth.test: "true"
+  ...
+spec:
+  ...
+status:
+  conditions:
+    - Last Transition Time:  2024-12-24T12:49:08Z
+      Message:               Authentication was successful with the user damsien
+      Reason:                AuthenticationSucceded
+      Status:                True
+      Type:                  Authenticated
+```
