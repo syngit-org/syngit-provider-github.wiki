@@ -78,8 +78,5 @@ Since we have not implemented tests for this repo yet, every contribution needs 
 
 ## Roadmap 📜
 
-- Use the `gitBaseDomainFQDN` url to test the connection using `github.syngit.io/auth.test`
-- Option to skip insecure tls using `github.syngit.io/auth.test`
-- Option to specify a CA bundle using `github.syngit.io/auth.test`
-- Auto-create PR when a user push on a fork
-- Auto-create fork if an user does not already have one
+- [ ] Auto-create PR when a user push on a fork
+- [ ] Auto-create fork if an user does not already have one
