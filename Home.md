@@ -22,7 +22,7 @@ This feature allows you to check if the `RemoteUser` object has been correctly c
 Add the `github.syngit.io/auth.test: "true"` annotation to the `RemoteUser` object.
 
 ```yaml
-apiVersion: syngit.io/v1beta2
+apiVersion: syngit.io/v1beta3
 kind: RemoteUser
 metadata:
   annotations:
@@ -37,7 +37,7 @@ spec:
 It will add information in the `status` of the `RemoteUser`. In the `status.conditions` list, a specific condition will be set describing the state of the authentication test and a detail message (can be useful in case of connection error).
 
 ```yaml
-apiVersion: syngit.io/v1beta2
+apiVersion: syngit.io/v1beta3
 kind: RemoteUser
 metadata:
   annotations:
